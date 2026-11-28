@@ -37,7 +37,9 @@ export function Dropzone({
         if (!disabled && e.dataTransfer.files.length) onFiles([...e.dataTransfer.files]);
       }}
       className={cn(
-        "flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-line text-center transition-colors",
+        // `relative` keeps the visually hidden file input (position: absolute) inside this box, so
+        // focusing it after the file picker closes can't scroll the page out from under the editor.
+        "relative flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-line text-center transition-colors",
         compact ? "aspect-square p-3" : "px-4 py-8",
         over ? "border-maroon bg-maroon-soft/50" : "hover:border-ink-soft hover:bg-muted/40",
         disabled && "pointer-events-none opacity-50",

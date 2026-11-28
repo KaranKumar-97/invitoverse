@@ -60,12 +60,14 @@ export default async function EditInvitationPage({
     />
   );
   if (!acting.asAdmin) return editor;
+  // One screen-high column: the bar takes its height and the editor fills the rest (instead of
+  // the editor's own full height sitting below the bar, which made the page scroll).
   return (
-    <>
+    <div className="flex h-dvh flex-col [&>*:last-child]:h-auto [&>*:last-child]:min-h-0 [&>*:last-child]:flex-1">
       {/* Fixed warning colours on purpose: the bar must look the same in light and dark. */}
       <div
         role="status"
-        className="sticky top-0 z-[60] flex items-center justify-center gap-3 bg-amber-300 px-4 py-1.5 text-center text-sm font-medium text-amber-950"
+        className="z-[60] flex shrink-0 items-center justify-center gap-3 bg-amber-300 px-4 py-1.5 text-center text-sm font-medium text-amber-950"
       >
         Editing {owner}&apos;s invitation as an admin. Changes are saved to their draft and logged.
         <a href={`/admin/users/${ctx.userId}/invitations/${inv.id}`} className="underline">
@@ -73,6 +75,6 @@ export default async function EditInvitationPage({
         </a>
       </div>
       {editor}
-    </>
+    </div>
   );
 }

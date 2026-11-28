@@ -153,7 +153,7 @@ function ArtCard({ slug, slot: s, canEdit }: { slug: string; slot: Slot; canEdit
               ))}
             </select>
             <label
-              className={`inline-flex h-8 cursor-pointer items-center rounded-md border border-line px-3 text-xs font-medium ${busy ? "opacity-50" : ""}`}
+              className={`relative inline-flex h-8 cursor-pointer items-center rounded-md border border-line px-3 text-xs font-medium ${busy ? "opacity-50" : ""}`}
             >
               {busy ? "Uploading…" : "Replace"}
               <input
