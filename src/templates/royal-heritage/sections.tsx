@@ -302,7 +302,7 @@ export function GallerySection({ data }: SectionProps) {
       <Gallery
         images={images}
         variant="masonry"
-        itemClassName="rounded-[2px] border p-1 border-[color-mix(in_srgb,var(--c-accent)_40%,transparent)] bg-[color-mix(in_srgb,var(--c-surface)_70%,transparent)]"
+        itemClassName="rounded-[2px] border border-[color-mix(in_srgb,var(--c-accent)_40%,transparent)] bg-[color-mix(in_srgb,var(--c-surface)_70%,transparent)]"
       />
     </section>
   );

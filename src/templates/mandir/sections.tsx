@@ -365,7 +365,7 @@ export function GallerySection({ data }: SectionProps) {
       </div>
       {String(data.options.galleryStyle ?? "carousel") === "grid" ? (
         <div className="px-8">
-          <Gallery images={images} variant="grid" itemClassName="md-polaroid" />
+          <Gallery images={images} variant="grid" itemClassName="md-polaroid px-0! pt-0!" />
         </div>
       ) : (
         <Gallery images={images} variant="carousel" />

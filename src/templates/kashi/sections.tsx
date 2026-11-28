@@ -1075,13 +1075,13 @@ export function GallerySection({ data }: SectionProps) {
       />
       <TileReveal image={images[0]} />
       {grid ? (
-        <Gallery images={images} variant="grid" itemClassName="ks-print" />
+        <Gallery images={images} variant="grid" itemClassName="ks-print px-0! pt-0!" />
       ) : (
         <div>
           <Gallery
             images={images}
             variant="carousel"
-            itemClassName="overflow-hidden rounded-t-[999px] rounded-b-xl bg-[#fdf4e2] p-1.5 pb-1.5"
+            itemClassName="rounded-t-[999px] rounded-b-xl border-2 border-[#fdf4e2]"
           />
         </div>
       )}

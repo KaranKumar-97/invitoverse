@@ -86,15 +86,20 @@ export function Carousel({
                 img.alt ? `View photo: ${img.alt}` : `View photo ${i + 1} of ${images.length}`
               }
               className={cn(
-                "w-[72%] max-w-[300px] shrink-0 snap-center bg-[#fffaf0] p-2.5 pb-3 text-left shadow-[0_22px_40px_-18px_rgba(0,0,0,0.55)] transition-transform duration-500",
+                // The photo fills the frame's top and sides; a caption gets its own strip below.
+                "relative w-[72%] max-w-[300px] shrink-0 snap-center overflow-hidden bg-[#fffaf0] text-left shadow-[0_22px_40px_-18px_rgba(0,0,0,0.55)] transition-transform duration-500",
                 cardClassName,
               )}
               style={{ transform: `rotate(${tilt}deg) scale(${i === active ? 1 : 0.94})` }}
             >
-              <KitImage media={img} sizes="300px" className="aspect-[4/5] w-full" />
+              <KitImage media={img} sizes="300px" className="block aspect-[4/5] w-full" />
               {showCaptions && img.alt && (
+                // Its own strip under the photo, on the card.
                 <span
-                  className={cn("mt-2 block truncate text-sm text-[#5a3a1a]", captionClassName)}
+                  className={cn(
+                    "block truncate px-3 py-2.5 text-sm text-[#5a3a1a]",
+                    captionClassName,
+                  )}
                 >
                   {img.alt}
                 </span>
