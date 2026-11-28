@@ -12,14 +12,40 @@ type Row = {
   retiredAt: Date | null;
   sortOrder: number;
   isNew: boolean;
+  tier: "FREE" | "PREMIUM";
+  pricePaise: number | null;
+  comparePaise: number | null;
 };
+
+/** Admin-managed price and New badge on top of the code catalogue. */
+export function withRow(
+  item: CatalogueItem,
+  r?: Pick<Row, "isNew" | "tier" | "pricePaise" | "comparePaise">,
+): CatalogueItem {
+  if (!r) return item;
+  const price = {
+    premium: r.tier === "PREMIUM",
+    paise: r.pricePaise,
+    comparePaise: r.comparePaise,
+  };
+  return { ...item, isNew: r.isNew, price };
+}
 
 const loadRows = unstable_cache(
   async (): Promise<Row[]> =>
     prisma.template.findMany({
-      select: { slug: true, isActive: true, retiredAt: true, sortOrder: true, isNew: true },
+      select: {
+        slug: true,
+        isActive: true,
+        retiredAt: true,
+        sortOrder: true,
+        isNew: true,
+        tier: true,
+        pricePaise: true,
+        comparePaise: true,
+      },
     }),
-  ["template-catalogue-rows"],
+  ["template-catalogue-rows-v2"],
   { tags: [TEMPLATES_TAG] },
 );
 
@@ -40,7 +66,9 @@ export async function getVisibleCatalogue(): Promise<CatalogueItem[]> {
   return CATALOGUE.filter((t) => {
     const r = bySlug.get(t.slug);
     return !r || (r.isActive && !r.retiredAt);
-  }).sort((a, b) => (bySlug.get(a.slug)?.sortOrder ?? 0) - (bySlug.get(b.slug)?.sortOrder ?? 0));
+  })
+    .sort((a, b) => (bySlug.get(a.slug)?.sortOrder ?? 0) - (bySlug.get(b.slug)?.sortOrder ?? 0))
+    .map((t) => withRow(t, bySlug.get(t.slug)));
 }
 
 /** Whether a template's marketing pages should be shown (hidden or retired → 404). */

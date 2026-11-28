@@ -9,6 +9,7 @@ export const deepotsavManifest = {
   description:
     "A night-time temple on a still river. The invitation waits in the dark until guests light the floating diya; the lamps catch along the ghats and climb the temple, fireworks open over the shikhara and the couple's names write themselves into the sky. Navy and gold throughout, with gold scratch tiles for the date and a lamp-lit timeline of events.",
   styleLabel: "Temple · Diwali Night",
+  cardImage: "/templates/deepotsav/art/temple-lit.webp",
   supportedSections: [
     "hero",
     "greeting",

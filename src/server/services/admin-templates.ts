@@ -16,6 +16,7 @@ export type AdminTemplateRow = {
   isNew: boolean;
   tier: "FREE" | "PREMIUM";
   pricePaise: number | null;
+  comparePaise: number | null;
   sortOrder: number;
   counts: { draft: number; published: number; archived: number };
 };
@@ -46,6 +47,7 @@ export async function listTemplatesAdmin(ctx: Ctx): Promise<AdminTemplateRow[]> 
         isNew: r.isNew,
         tier: r.tier,
         pricePaise: r.pricePaise,
+        comparePaise: r.comparePaise,
         sortOrder: r.sortOrder,
         counts: {
           draft: count(r.slug, "DRAFT"),
@@ -141,7 +143,12 @@ export async function moveTemplate(ctx: Ctx, input: { slug: string; direction: "
  */
 export async function setTemplatePrice(
   ctx: Ctx,
-  input: { slug: string; tier: "FREE" | "PREMIUM"; pricePaise: number | null },
+  input: {
+    slug: string;
+    tier: "FREE" | "PREMIUM";
+    pricePaise: number | null;
+    comparePaise?: number | null;
+  },
 ) {
   await assertPermission(ctx, "templates.price");
   const t = await findTemplate(input.slug);
@@ -158,15 +165,22 @@ export async function setTemplatePrice(
       });
     }
   }
+  const comparePaise = pricePaise ? (input.comparePaise ?? null) : null;
+  if (comparePaise !== null && (comparePaise <= pricePaise! || comparePaise > 10_000_000)) {
+    throw new AppError("VALIDATION", "The original price must be higher than the price.");
+  }
   await prisma.$transaction(async (tx) => {
-    await tx.template.update({ where: { slug: t.slug }, data: { tier: input.tier, pricePaise } });
+    await tx.template.update({
+      where: { slug: t.slug },
+      data: { tier: input.tier, pricePaise, comparePaise },
+    });
     await recordAudit(tx, {
       actorId: ctx.userId,
       action: "template.price_changed",
       targetType: "template",
       targetId: t.slug,
       before: { tier: t.tier, pricePaise: t.pricePaise },
-      after: { tier: input.tier, pricePaise },
+      after: { tier: input.tier, pricePaise, comparePaise },
     });
   });
   invalidateCatalogue();

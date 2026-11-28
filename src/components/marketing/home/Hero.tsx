@@ -75,19 +75,39 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Desktop: overlapping tilted phones. Mobile: swipeable row. */}
+        {/* Overlapping tilted phones: front-centre with one fanned out each side. */}
         <div className="relative min-w-0">
-          <div className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-[19vw] pb-4 sm:px-[30vw] lg:hidden">
-            {phones.map((t) => (
-              <PhoneFrame key={t.slug} className="w-[62vw] max-w-[280px] shrink-0 snap-center">
-                <LoopVideo
-                  poster={t.media.poster}
-                  mp4={t.media.mp4}
-                  webm={t.media.webm}
-                  label={`${t.name} invitation opening`}
-                />
-              </PhoneFrame>
-            ))}
+          <div className="relative mx-auto aspect-[1/1.22] w-full max-w-sm lg:hidden">
+            {phones.map((t, i) => {
+              const layout = [
+                { left: "24%", top: "0%", tilt: "-3deg", z: 3, w: "52%", delay: "0ms" },
+                { left: "1%", top: "9%", tilt: "-10deg", z: 2, w: "44%", delay: "1200ms" },
+                { left: "55%", top: "11%", tilt: "9deg", z: 1, w: "44%", delay: "2400ms" },
+              ][i]!;
+              return (
+                <div
+                  key={t.slug}
+                  className="absolute"
+                  style={{ left: layout.left, top: layout.top, zIndex: layout.z, width: layout.w }}
+                >
+                  {/* Thinner bezel and corners: these phones are half the desktop size. */}
+                  <PhoneFrame
+                    className="mk-float rounded-[1.5rem] p-1 [&>div]:rounded-[1.25rem] [&>div>span]:h-2.5"
+                    style={
+                      { "--tilt": layout.tilt, "--delay": layout.delay } as React.CSSProperties
+                    }
+                  >
+                    <LoopVideo
+                      poster={t.media.poster}
+                      mp4={t.media.mp4}
+                      webm={t.media.webm}
+                      label={`${t.name} invitation opening`}
+                      lazy={false}
+                    />
+                  </PhoneFrame>
+                </div>
+              );
+            })}
           </div>
           <div className="relative hidden h-[600px] lg:block">
             {phones.map((t, i) => {

@@ -9,6 +9,7 @@ export const meenakshiManifest = {
   description:
     "A South Indian temple wedding told in painted scenes. The trees part and a gopuram rises into the sunrise. As guests scroll, your names drift behind the tower. Then come a carved blessing arch, the bride and groom in a maroon temple frame, a board for every ceremony, a gold-leaf date to scratch and a gilded photo frame.",
   styleLabel: "Temple · Maroon & Gold",
+  cardImage: "/templates/meenakshi/art/courtyard.webp",
   supportedSections: [
     "hero",
     "families",

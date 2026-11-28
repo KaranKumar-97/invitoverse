@@ -39,6 +39,8 @@ export type TemplateManifest = {
   description: string;
   /** Short catalogue descriptor, e.g. "Royal · Maroon & Gold". */
   styleLabel: string;
+  /** Painted backdrop for the showcase card (path under /public). */
+  cardImage?: string;
   supportedSections: readonly SectionKey[];
   defaultSections: readonly SectionKey[];
   palettes: readonly Palette[];

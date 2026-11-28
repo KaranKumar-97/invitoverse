@@ -184,6 +184,7 @@ model Template {
   tags           String[]
   tier           TemplateTier     @default(FREE)
   pricePaise     Int? // future
+  comparePaise Int? // struck-through original price on cards
   isActive       Boolean          @default(true)
   defaultTrackId String? // admin override of the manifest's defaultMusicTrackId
   retiredAt      DateTime? // admin retired it: hidden everywhere, not choosable; existing invitations keep rendering

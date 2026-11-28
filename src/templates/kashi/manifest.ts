@@ -9,6 +9,7 @@ export const kashiManifest = {
   description:
     "A wedding on the banks of the Ganga. Guests step through a carved stone arch onto the ghats, scratch a painted ghat card for the date, meet the couple in a paper-cut diorama, swipe through each function on arched cards and count down inside painted Kashi murals.",
   styleLabel: "Ghats · Ganga Blue",
+  cardImage: "/templates/kashi/art/sky.webp",
   supportedSections: [
     "hero",
     "greeting",

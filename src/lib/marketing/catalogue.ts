@@ -24,8 +24,13 @@ export type CatalogueItem = {
   /** Registry order = featured order; higher = added later. */
   rank: number;
   swatches: Array<{ id: string; name: string; bg: string; accent: string }>;
-  media: { poster: string; mp4: string; webm: string; og: string };
+  media: { poster: string; mp4: string; webm: string; og: string; screen: string };
+  theme: { bg: string; ink: string; accent: string; image: string | null };
+  price: TemplatePrice;
+  isNew: boolean;
 };
+
+export type TemplatePrice = { premium: boolean; paise: number | null; comparePaise: number | null };
 
 export function templateMedia(slug: string) {
   const base = `/templates/${slug}`;
@@ -34,10 +39,11 @@ export function templateMedia(slug: string) {
     mp4: `${base}/loop.mp4`,
     webm: `${base}/loop.webm`,
     og: `${base}/og.jpg`,
+    screen: `${base}/screen.jpg`,
   };
 }
 
-function toItem(m: TemplateManifest, rank: number): CatalogueItem {
+export function toItem(m: TemplateManifest, rank: number): CatalogueItem {
   return {
     slug: m.slug as TemplateSlug,
     name: m.name,
@@ -53,6 +59,14 @@ function toItem(m: TemplateManifest, rank: number): CatalogueItem {
       accent: p.colors.accent,
     })),
     media: templateMedia(m.slug),
+    theme: {
+      bg: m.palettes[0].colors.bg,
+      ink: m.palettes[0].colors.text,
+      accent: m.palettes[0].colors.accent,
+      image: m.cardImage ?? null,
+    },
+    price: { premium: false, paise: null, comparePaise: null },
+    isNew: false,
   };
 }
 

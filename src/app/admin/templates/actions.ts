@@ -20,6 +20,7 @@ const PriceInput = z.object({
   slug: Slug,
   tier: z.enum(["FREE", "PREMIUM"]),
   priceRupees: z.number().min(0).max(100_000).nullable(),
+  compareRupees: z.number().min(0).max(100_000).nullable().optional(),
 });
 const RetireInput = z.object({
   slug: Slug,
@@ -54,7 +55,13 @@ export async function moveTemplateAction(input: z.input<typeof MoveInput>) {
 export async function setTemplatePriceAction(input: z.input<typeof PriceInput>) {
   return runAction(PriceInput, input, async (ctx, d) => {
     const pricePaise = d.priceRupees === null ? null : Math.round(d.priceRupees * 100);
-    const r = await svc.setTemplatePrice(ctx, { slug: d.slug, tier: d.tier, pricePaise });
+    const comparePaise = d.compareRupees ? Math.round(d.compareRupees * 100) : null;
+    const r = await svc.setTemplatePrice(ctx, {
+      slug: d.slug,
+      tier: d.tier,
+      pricePaise,
+      comparePaise,
+    });
     refresh();
     return r;
   });

@@ -39,6 +39,7 @@ type Row = {
   isNew: boolean;
   tier: "FREE" | "PREMIUM";
   pricePaise: number | null;
+  comparePaise: number | null;
   counts: { draft: number; published: number; archived: number };
 };
 type Can = { visibility: boolean; price: boolean; retire: boolean };
@@ -66,7 +67,7 @@ export function TemplatesManager({ rows, can }: { rows: Row[]; can: Can }) {
     <ol className="mt-8 space-y-4">
       {rows.map((r, i) => (
         <TemplateRow
-          key={`${r.slug}:${r.isActive}:${r.retiredAt}:${r.isNew}:${r.tier}:${r.pricePaise}`}
+          key={`${r.slug}:${r.isActive}:${r.retiredAt}:${r.isNew}:${r.tier}:${r.pricePaise}:${r.comparePaise}`}
           row={r}
           can={can}
           first={i === 0}
@@ -98,12 +99,15 @@ function TemplateRow({
   const { run, pending } = useRun();
   const [tier, setTier] = useState(row.tier);
   const [price, setPrice] = useState(row.pricePaise ? String(row.pricePaise / 100) : "");
+  const [compare, setCompare] = useState(row.comparePaise ? String(row.comparePaise / 100) : "");
   const [retiring, setRetiring] = useState(false);
   const [reason, setReason] = useState("");
   const s = status(row);
   const inUse = row.counts.draft + row.counts.published + row.counts.archived;
   const priceChanged =
-    tier !== row.tier || (tier === "PREMIUM" && Number(price) * 100 !== (row.pricePaise ?? 0));
+    tier !== row.tier ||
+    (tier === "PREMIUM" && Number(price) * 100 !== (row.pricePaise ?? 0)) ||
+    (tier === "PREMIUM" && Number(compare) * 100 !== (row.comparePaise ?? 0));
 
   return (
     <li className="rounded-xl border border-line bg-surface p-4">
@@ -201,6 +205,7 @@ function TemplateRow({
                   slug: row.slug,
                   tier,
                   priceRupees: tier === "FREE" ? null : Number(price),
+                  compareRupees: tier === "FREE" || !compare ? null : Number(compare),
                 }),
               "Price saved",
             );
@@ -237,6 +242,23 @@ function TemplateRow({
                 value={price}
                 disabled={!can.price || pending}
                 onChange={(e) => setPrice(e.target.value)}
+                className="h-9 w-28"
+              />
+            </div>
+          )}
+          {tier === "PREMIUM" && (
+            <div className="space-y-1">
+              <Label htmlFor={`${id}-compare`} className="text-xs">
+                Original ₹ (optional)
+              </Label>
+              <Input
+                id={`${id}-compare`}
+                type="number"
+                min={1}
+                max={100000}
+                value={compare}
+                disabled={!can.price || pending}
+                onChange={(e) => setCompare(e.target.value)}
                 className="h-9 w-28"
               />
             </div>

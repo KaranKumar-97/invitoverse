@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 const CHIPS = ["Envelope reveal", "Music on open", "Live countdown", "Maps & calendar"];
 
 export function OpeningMoment() {
-  const t = CATALOGUE[0];
+  const t = CATALOGUE.find((x) => x.slug === "mangalam") ?? CATALOGUE[0];
   if (!t) return null;
   return (
     <section className="mk-auto-hide bg-[#17130f] py-20 text-white sm:py-28">

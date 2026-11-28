@@ -1,5 +1,7 @@
 "use client";
 
+import { TemplateShowcase } from "@/components/templates/TemplateShowcase";
+
 import { LoopVideo } from "@/components/marketing/LoopVideo";
 import { templateMedia } from "@/lib/marketing/catalogue";
 import {
@@ -199,27 +201,20 @@ function TemplateCard({ templateSlug, templates, switching, onSwitch }: Props) {
                     setConfirm(t.slug);
                   }}
                   className={cn(
-                    "w-full overflow-hidden rounded-md border-2 text-left",
+                    "group w-full overflow-hidden rounded-xl border-2 text-left",
                     t.slug === templateSlug
                       ? "border-maroon"
                       : "border-transparent hover:border-line",
                   )}
                 >
-                  <div
-                    className="relative aspect-[9/16] overflow-hidden"
-                    style={{ background: t.swatch.bg }}
-                  >
-                    <LoopVideo {...templateMedia(t.slug)} label={`${t.name} invitation opening`} />
+                  <span className="relative block">
+                    <TemplateShowcase item={t.item} compact />
                     {t.slug === templateSlug && (
-                      <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-maroon px-2 py-0.5 text-xs text-canvas">
+                      <span className="absolute top-1/2 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-maroon px-2 py-0.5 text-xs text-canvas">
                         <Check className="size-3" /> Current
                       </span>
                     )}
-                  </div>
-                  <div className="p-3">
-                    <p className="text-sm font-medium">{t.name}</p>
-                    <p className="text-xs text-muted-foreground">{t.styleLabel}</p>
-                  </div>
+                  </span>
                 </button>
               </li>
             ))}

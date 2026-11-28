@@ -9,6 +9,7 @@ export const mangalamManifest = {
   description:
     "An embossed ivory envelope with a Ganesha wax seal. Golden light traces the florals, the flap lifts and the couple appear beneath carved arches. Inside: gold scratch tiles for the date, an invitation framed in an arch, a blessing, a wedding timeline with line-art, countdown, the venue and a note from the family.",
   styleLabel: "Ivory & Gold · Floral",
+  cardImage: "/templates/mangalam/art/couple.webp",
   supportedSections: [
     "hero",
     "couple",

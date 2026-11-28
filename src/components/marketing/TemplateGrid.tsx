@@ -96,7 +96,7 @@ export function TemplateGrid({ items, withUrlState = false, className }: Props) 
         )}
       </div>
 
-      <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 min-[481px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 min-[481px]:grid-cols-2 lg:grid-cols-3">
         {visible.map((item, i) => (
           <li key={item.slug}>
             <TemplateCard item={item} priority={i < 2} />

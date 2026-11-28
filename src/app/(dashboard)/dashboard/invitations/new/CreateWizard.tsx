@@ -1,5 +1,6 @@
 "use client";
 
+import { TemplateShowcase } from "@/components/templates/TemplateShowcase";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -8,14 +9,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LoopVideo } from "@/components/marketing/LoopVideo";
 import { cn } from "@/lib/utils";
 import type { TemplateOption } from "@/server/services/templates";
 
-/** A design option plus its captured opening loop (public/templates/<slug>/). */
-export type WizardTemplate = TemplateOption & {
-  media: { poster: string; mp4: string; webm: string };
-};
+export type WizardTemplate = TemplateOption;
 import { createInvitationAction } from "../actions";
 
 // The link is chosen last, when publishing (docs/08 §4) — the draft gets a free
@@ -138,33 +135,21 @@ export function CreateWizard({
                       (e.preventDefault(), setTemplate(t.slug))
                     }
                     className={cn(
-                      "cursor-pointer overflow-hidden rounded-lg border-2 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "group cursor-pointer overflow-hidden rounded-lg border-2 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       template === t.slug
                         ? "border-maroon"
                         : "border-transparent hover:border-line",
                     )}
                   >
-                    <div
-                      className="relative aspect-[9/16] overflow-hidden"
-                      style={{ background: t.swatch.bg }}
-                    >
-                      <LoopVideo
-                        poster={t.media.poster}
-                        mp4={t.media.mp4}
-                        webm={t.media.webm}
-                        label={`${t.name} invitation opening`}
-                      />
+                    <div className="relative">
+                      <TemplateShowcase item={t.item} compact />
                       {template === t.slug && (
-                        <span className="absolute top-3 right-3 grid size-7 place-items-center rounded-full bg-maroon text-canvas shadow-card">
+                        <span className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-maroon text-canvas shadow-card">
                           <Check className="size-4" />
                         </span>
                       )}
                     </div>
                     <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1 bg-surface p-3 sm:p-4">
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{t.name}</p>
-                        <p className="text-sm text-muted-foreground">{t.styleLabel}</p>
-                      </div>
                       <Link
                         href={`/templates/${t.slug}/preview`}
                         target="_blank"

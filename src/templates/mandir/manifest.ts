@@ -9,6 +9,7 @@ export const mandirManifest = {
   description:
     "A temple wedding at golden hour. Guests tap to open carved doors hung with brass bells, walk in towards a sunlit mandir as they scroll, then scratch a gold card to reveal the date beneath a floral arch.",
   styleLabel: "Temple · Golden Hour",
+  cardImage: "/templates/mandir/art/page.webp",
   supportedSections: [
     "hero",
     "greeting",

@@ -1,4 +1,6 @@
 import "server-only";
+import { toItem, type CatalogueItem } from "@/lib/marketing/catalogue";
+import { withRow } from "./catalogue";
 import { prisma } from "@/server/db/prisma";
 import { isTemplateSlug, templateManifests, type TemplateSlug } from "@/templates/registry";
 
@@ -10,6 +12,8 @@ export type TemplateOption = {
   tier: "FREE" | "PREMIUM";
   isNew: boolean;
   swatch: { bg: string; accent: string; text: string };
+  /** Everything the shared showcase card needs. */
+  item: CatalogueItem;
 };
 
 /** Active, non-retired catalogue rows that also have template code registered, in the order set
@@ -18,7 +22,7 @@ export async function listAvailableTemplates(): Promise<TemplateOption[]> {
   const rows = await prisma.template.findMany({
     where: { isActive: true, retiredAt: null },
     orderBy: { sortOrder: "asc" },
-    select: { slug: true, tier: true, isNew: true },
+    select: { slug: true, tier: true, isNew: true, pricePaise: true, comparePaise: true },
   });
   return rows
     .filter((r) => isTemplateSlug(r.slug))
@@ -33,6 +37,7 @@ export async function listAvailableTemplates(): Promise<TemplateOption[]> {
         tier: r.tier,
         isNew: r.isNew,
         swatch: { bg: c.bg, accent: c.accent, text: c.text },
+        item: withRow(toItem(m, 0), r),
       };
     });
 }
