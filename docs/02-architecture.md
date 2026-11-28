@@ -30,7 +30,7 @@
 `next-auth@5`, `@auth/prisma-adapter`, `zod`, `react-hook-form`, `@hookform/resolvers`,
 `@dnd-kit/core`, `@dnd-kit/sortable`, shadcn/ui deps (`@radix-ui/*`, `class-variance-authority`,
 `clsx`, `tailwind-merge`, `lucide-react`), `cloudinary` (server), `next-cloudinary` (optional),
-`resend`, `@upstash/ratelimit`, `@upstash/redis`, `qrcode`, `date-fns`, `date-fns-tz`, `nanoid`
+`resend`, `nodemailer` (SMTP sending, e.g. Gmail), `@upstash/ratelimit`, `@upstash/redis`, `qrcode`, `date-fns`, `date-fns-tz`, `nanoid`
 (not for tokens — tokens use `crypto.randomBytes`), `sonner` (toasts), `yet-another-react-lightbox`,
 `@sentry/nextjs`, `@vercel/analytics` (page views; URLs scrubbed by `src/lib/analytics.ts`), `vitest`, `@testing-library/react`, `@playwright/test`.
 

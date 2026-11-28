@@ -3,6 +3,12 @@ import NextAuth, { type NextAuthConfig } from "next-auth";
 import type { Provider } from "next-auth/providers";
 import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
+import {
+  emailConfigured,
+  magicLinkEmail,
+  sendEmail,
+  smtpConfigured,
+} from "@/server/integrations/email";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/server/db/prisma";
 import { logEvent } from "@/server/log";
@@ -19,17 +25,21 @@ if (googleEnabled) {
   providers.push(Google({ allowDangerousEmailAccountLinking: false }));
 }
 
-// Email magic link. Without a Resend key in development, the link is printed to the server console.
-if (resendKey || isDev) {
+// Email magic link, sent over SMTP (Gmail) or Resend. With neither in development, the link is
+// printed to the server console. The provider id stays "resend" for both, so callback URLs and
+// the login action don't change.
+if (emailConfigured() || isDev) {
+  const useResendApi = !smtpConfigured() && Boolean(resendKey);
   providers.push(
     Resend({
-      apiKey: resendKey ?? "dev-console",
+      apiKey: resendKey ?? "unused",
       from: process.env.EMAIL_FROM ?? `${BRAND.name} <onboarding@resend.dev>`,
       maxAge: 10 * 60, // 10 minutes (docs/13-security.md §1)
-      ...(resendKey
+      ...(useResendApi
         ? {}
         : {
             async sendVerificationRequest({ identifier, url }) {
+              if (smtpConfigured()) return sendEmail(magicLinkEmail(identifier, url));
               console.info(`\n[auth] Magic sign-in link for ${identifier}:\n${url}\n`);
             },
           }),

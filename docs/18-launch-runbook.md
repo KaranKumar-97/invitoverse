@@ -47,6 +47,12 @@ The first is `AUTH_SECRET`, the second `CRON_SECRET`.
 2. Create an API key → `AUTH_RESEND_KEY`.
 3. `EMAIL_FROM="Invitation Banao <hello@yourdomain>"`, `CONTACT_INBOX=` the address that receives contact-form messages.
 
+**Beta alternative: Gmail over SMTP** (no domain needed). Create a separate Gmail account for the
+app, turn on 2-Step Verification, create an App Password, then set `SMTP_USER` (the address) and
+`SMTP_PASSWORD` (the App Password, marked Sensitive) in Vercel and redeploy. SMTP takes priority
+over Resend. Limits: about 500 emails a day, may land in spam; move to Resend with your own domain
+for launch (just remove the two SMTP variables).
+
 ## 4. Sign-in — Google OAuth
 
 1. Google Cloud Console → APIs & Services → **OAuth consent screen**: External, app name, logo,
