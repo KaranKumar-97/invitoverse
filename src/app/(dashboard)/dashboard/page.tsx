@@ -7,6 +7,8 @@ import { InvitationCover } from "@/components/dashboard/InvitationCover";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { StatusPill } from "@/components/dashboard/StatusPill";
 import { templateSwatch } from "@/components/dashboard/swatch";
+import { LoopVideo } from "@/components/marketing/LoopVideo";
+import { templateMedia } from "@/lib/marketing/catalogue";
 import { formatRelative, formatShortDate } from "@/lib/format-date";
 import { requireUserOrRedirect } from "@/server/auth/session";
 import { getOverviewStats, listInvitations } from "@/server/services/invitations";
@@ -154,28 +156,35 @@ export default async function OverviewPage() {
         <h2 id="start" className="font-display text-xl font-semibold">
           Start something new
         </h2>
-        <ul className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-          {templates.map((t) => (
-            <li key={t.slug} className="w-64 shrink-0 snap-start sm:w-auto">
-              <Link
-                href={`/dashboard/invitations/new?template=${t.slug}`}
-                className="block overflow-hidden rounded-lg bg-surface shadow-card transition-shadow hover:shadow-float"
-              >
-                <div
-                  className="grid aspect-[16/10] place-items-center"
-                  style={{ background: t.swatch.bg }}
+        {/* Same live previews as the marketing catalogue (docs/09 §3.2). */}
+        <ul className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+          {templates.map((t) => {
+            const media = templateMedia(t.slug);
+            return (
+              <li key={t.slug} className="w-44 shrink-0 snap-start sm:w-auto">
+                <Link
+                  href={`/dashboard/invitations/new?template=${t.slug}`}
+                  className="block overflow-hidden rounded-lg bg-surface shadow-card transition-shadow hover:shadow-float"
                 >
-                  <span className="font-display text-2xl" style={{ color: t.swatch.accent }}>
-                    {t.name}
-                  </span>
-                </div>
-                <div className="p-4">
-                  <p className="font-medium">{t.name}</p>
-                  <p className="text-sm text-muted-foreground">{t.styleLabel}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
+                  <div
+                    className="relative aspect-[9/16] overflow-hidden"
+                    style={{ background: t.swatch.bg }}
+                  >
+                    <LoopVideo
+                      poster={media.poster}
+                      mp4={media.mp4}
+                      webm={media.webm}
+                      label={`${t.name} invitation opening`}
+                    />
+                  </div>
+                  <div className="p-3">
+                    <p className="font-medium">{t.name}</p>
+                    <p className="text-sm text-muted-foreground">{t.styleLabel}</p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

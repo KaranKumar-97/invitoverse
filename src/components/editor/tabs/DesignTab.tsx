@@ -1,5 +1,7 @@
 "use client";
 
+import { LoopVideo } from "@/components/marketing/LoopVideo";
+import { templateMedia } from "@/lib/marketing/catalogue";
 import {
   DndContext,
   KeyboardSensor,
@@ -155,12 +157,13 @@ function TemplateCard({ templateSlug, templates, switching, onSwitch }: Props) {
     <EditorCard title="Design">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div
-          className="grid aspect-[16/10] w-full place-items-center rounded-md sm:w-44"
+          className="relative aspect-[9/16] w-32 shrink-0 self-center overflow-hidden rounded-md sm:self-auto"
           style={{ background: current?.swatch.bg ?? "#eee" }}
         >
-          <span className="font-display text-lg" style={{ color: current?.swatch.accent }}>
-            {current?.name ?? templateSlug}
-          </span>
+          <LoopVideo
+            {...templateMedia(templateSlug)}
+            label={`${current?.name ?? templateSlug} invitation opening`}
+          />
         </div>
         <div className="flex-1">
           <p className="font-medium">{current?.name ?? templateSlug}</p>
@@ -185,7 +188,7 @@ function TemplateCard({ templateSlug, templates, switching, onSwitch }: Props) {
               design&apos;s defaults.
             </DialogDescription>
           </DialogHeader>
-          <ul className="grid max-h-[60vh] gap-3 overflow-y-auto sm:grid-cols-2">
+          <ul className="grid max-h-[60vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3">
             {templates.map((t) => (
               <li key={t.slug}>
                 <button
@@ -203,12 +206,10 @@ function TemplateCard({ templateSlug, templates, switching, onSwitch }: Props) {
                   )}
                 >
                   <div
-                    className="relative grid aspect-[16/9] place-items-center"
+                    className="relative aspect-[9/16] overflow-hidden"
                     style={{ background: t.swatch.bg }}
                   >
-                    <span className="font-display text-lg" style={{ color: t.swatch.accent }}>
-                      {t.name}
-                    </span>
+                    <LoopVideo {...templateMedia(t.slug)} label={`${t.name} invitation opening`} />
                     {t.slug === templateSlug && (
                       <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-maroon px-2 py-0.5 text-xs text-canvas">
                         <Check className="size-3" /> Current
