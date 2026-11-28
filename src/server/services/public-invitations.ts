@@ -79,7 +79,7 @@ export async function getPublishedInvitationBySlug(slug: string) {
 async function countDailyOpen(invitationId: string, guest: boolean) {
   await prisma.$executeRaw`
     INSERT INTO "InvitationDailyStat" ("invitationId", "date", "opens", "guestOpens")
-    VALUES (${invitationId}, CURRENT_DATE, 1, ${guest ? 1 : 0})
+    VALUES (${invitationId}, (now() AT TIME ZONE 'UTC')::date, 1, ${guest ? 1 : 0})
     ON CONFLICT ("invitationId", "date") DO UPDATE
     SET "opens" = "InvitationDailyStat"."opens" + 1,
         "guestOpens" = "InvitationDailyStat"."guestOpens" + ${guest ? 1 : 0}`;
