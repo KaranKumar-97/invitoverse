@@ -78,6 +78,7 @@ export const ENVELOPE_STYLE: Record<string, string> = {
   "temple-doors": "Carved temple doors swing open onto a mandir at sunset",
   "ghat-arch": "Step through a carved stone arch onto the ghats of Varanasi",
   "light-the-diya": "Light one diya and a temple on the river lights up, with fireworks",
+  "sealed-envelope": "A Ganesha-sealed envelope opens in golden light",
 };
 export const REVEAL_STYLE: Record<string, string> = {
   "gilded-rise": "Sections rise with a gold rule drawing in",

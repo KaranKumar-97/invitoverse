@@ -1,0 +1,117 @@
+/* Mangalam — scoped to the template root. Animations use transform/opacity only. */
+[data-template="mangalam"] {
+  --mg-col-w: min(100vw, 480px);
+  --mg-line: color-mix(in srgb, var(--c-accent) 45%, #d9c39a);
+}
+[data-template="mangalam"] .mg-col {
+  width: var(--mg-col-w);
+}
+[data-template="mangalam"] .mg-gold {
+  color: var(--c-accent);
+}
+[data-template="mangalam"] .mg-eyebrow {
+  font-family: var(--f-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+[data-template="mangalam"] .mg-paper {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.55), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.45), transparent 45%);
+}
+[data-template="mangalam"] .mg-open {
+  min-height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--mg-line);
+  background: rgba(251, 247, 240, 0.9);
+  padding: 0.75rem 2rem;
+  font-family: var(--f-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  box-shadow: 0 10px 24px -14px rgba(80, 55, 15, 0.55);
+}
+/* Hero film: a stage that measures itself, a 9:16 scene covering it, and the painted frame. */
+[data-template="mangalam"] .mg-stage {
+  container-type: size;
+}
+[data-template="mangalam"] .mg-scene {
+  width: max(100cqw, 56.25cqh);
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+}
+/* The frame's opening in the artwork (720×1280); fixed maroon on its pale sky. */
+[data-template="mangalam"] .mg-frame {
+  left: 29%;
+  top: 20.5%;
+  width: 42%;
+  height: 18%;
+  color: #6d1f1a;
+}
+[data-template="mangalam"] .mg-below {
+  top: 45.5%;
+  color: #6d1f1a;
+  text-shadow: 0 0 6px rgba(255, 238, 210, 0.9);
+}
+[data-template="mangalam"] .mg-tile {
+  border-radius: 14px;
+  background: var(--c-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--mg-line),
+    0 10px 22px -14px rgba(80, 55, 15, 0.45);
+}
+[data-template="mangalam"] .mg-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, var(--mg-line) 6%, var(--mg-line) 94%, transparent);
+}
+/* Centred on the line; JS moves it along with transform only. */
+[data-template="mangalam"] .mg-blossom {
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  filter: drop-shadow(0 3px 6px rgba(110, 80, 25, 0.35));
+  will-change: transform;
+}
+[data-template="mangalam"] .mg-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, #a9813f, #e2c98f 55%, #b8924f);
+  color: #2f2108;
+  font-family: var(--f-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-template="mangalam"] .mg-link {
+  min-height: 2.25rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--c-accent);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-template="mangalam"] .mg-arch-photo {
+  overflow: hidden;
+  border-radius: 999px 999px 14px 14px;
+  border: 1.5px solid var(--mg-line);
+  background: var(--c-surface);
+}

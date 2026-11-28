@@ -17,4 +17,5 @@ export const templateComponents: Record<TemplateSlug, TemplateComponent> = {
   mandir: dynamic(() => import("./mandir")),
   kashi: dynamic(() => import("./kashi")),
   deepotsav: dynamic(() => import("./deepotsav")),
+  mangalam: dynamic(() => import("./mangalam")),
 };

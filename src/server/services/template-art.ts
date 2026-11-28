@@ -4,6 +4,7 @@ import { prisma } from "@/server/db/prisma";
 import * as deepotsav from "@/templates/deepotsav/art";
 import * as kashi from "@/templates/kashi/art";
 import * as mandir from "@/templates/mandir/art";
+import * as mangalam from "@/templates/mangalam/art";
 import * as meenakshi from "@/templates/meenakshi/art";
 
 /**
@@ -15,7 +16,13 @@ export const ART_TAG = "template-art";
 
 export type ArtSlot = { key: string; file: string; width: number; height: number; video: boolean };
 
-const MODULES: Record<string, Record<string, unknown>> = { deepotsav, kashi, mandir, meenakshi };
+const MODULES: Record<string, Record<string, unknown>> = {
+  deepotsav,
+  kashi,
+  mandir,
+  mangalam,
+  meenakshi,
+};
 
 const FILE_RE = /^[a-z0-9][a-z0-9-]*\.(webp|jpg|jpeg|png|mp4)$/;
 

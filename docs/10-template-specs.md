@@ -188,6 +188,29 @@ Art is placeholder until rights are confirmed (`src/templates/deepotsav/CREDITS.
 | Desktop | Centred 480px column on a blurred, dimmed copy of the lit temple |
 | Not included | RSVP form, song card (music uses the usual toggle) — MVP scope |
 
+## 5e. Mangalam (built 2026-11-29)
+
+**Identity:** Ivory and gold Hindu wedding — a Ganesha-sealed embossed envelope, line-art florals and a
+carved arch. Storyboard: `design-references/noor-storyboard/storyboard-v2.jpg` (local; adapted from a
+Nikkah draft to a Hindu wedding by the owner). Art is placeholder (`src/templates/mangalam/CREDITS.md`);
+the couple film is a Gemini-generated temple scene supplied by the owner.
+
+| Aspect | Spec |
+|---|---|
+| Palettes | Ivory Gold (default) · Rose Blush · Sage |
+| Fonts | Great Vibes / Cormorant Garamond · Marcellus / EB Garamond |
+| Envelope | The sealed envelope, still; "Open invitation · Tap to break the seal" (guest name above) |
+| Opening | Tap → envelope film (golden light, flap lifts), sped up to fit the intensity → cross-fade to the couple scene; no film support → cross-fade. Reduced motion → 300ms |
+| Hero | Looping couple film with the names inside the garlanded frame painted in its sky; "The Date" as day / month / year scratch tiles (`scratchDate`) |
+| Couple | Invocation, names and parents inside the carved arch (stretches with content) |
+| Greeting | "Dear Friends and Family" (or the guest greeting), welcome, between floral vines |
+| Message | Invitation message (demo: a Ganesha shloka and translation) |
+| Events | "Wedding Timeline" on a centre line, line-art by event type alternating sides; a gold blossom travels the line with the scroll (static under reduced motion) |
+| Countdown | Days / hours / minutes / seconds |
+| Footer | Location with venue art and Maps link, dress code (main event) with family illustration (`familyArt`), "A Note From Us" (closing message), "Hope to see you there" |
+| Options | `scratchDate`, `petals`, `scrollMotion`, `familyArt`; background "Plain" |
+| Not included | RSVP, gift-list link, dress-code colour swatches (no data fields / MVP scope) |
+
 ---
 
 ## 6. Envelope component contract

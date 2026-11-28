@@ -18,6 +18,8 @@ import { mandirManifest } from "./mandir/manifest";
 import { kashiDemo } from "./kashi/demo";
 import { kashiManifest } from "./kashi/manifest";
 import { deepotsavDemo } from "./deepotsav/demo";
+import { mangalamDemo } from "./mangalam/demo";
+import { mangalamManifest } from "./mangalam/manifest";
 import { deepotsavManifest } from "./deepotsav/manifest";
 
 export type TemplateDemo = {
@@ -35,6 +37,7 @@ export const templateManifests = {
   mandir: mandirManifest,
   kashi: kashiManifest,
   deepotsav: deepotsavManifest,
+  mangalam: mangalamManifest,
 } as const satisfies Record<string, TemplateManifest>;
 
 export type TemplateSlug = keyof typeof templateManifests;
@@ -47,6 +50,7 @@ export const templateDemos: Record<TemplateSlug, TemplateDemo> = {
   mandir: mandirDemo,
   kashi: kashiDemo,
   deepotsav: deepotsavDemo,
+  mangalam: mangalamDemo,
 };
 
 export const TEMPLATE_SLUGS = Object.keys(templateManifests) as TemplateSlug[];

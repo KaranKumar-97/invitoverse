@@ -24,6 +24,7 @@ import Meenakshi from "@/templates/meenakshi";
 import Mandir from "@/templates/mandir";
 import Kashi from "@/templates/kashi";
 import Deepotsav from "@/templates/deepotsav";
+import Mangalam from "@/templates/mangalam";
 import Starter from "@/templates/_starter";
 import { starterManifest } from "@/templates/_starter/manifest";
 import { starterDemo } from "@/templates/_starter/demo";
@@ -69,6 +70,11 @@ const CASES: Case[] = [
     manifest: templateManifests.deepotsav,
     demo: templateDemos.deepotsav,
     Component: Deepotsav,
+  },
+  {
+    manifest: templateManifests.mangalam,
+    demo: templateDemos.mangalam,
+    Component: Mangalam,
   },
   { manifest: starterManifest, demo: starterDemo, Component: Starter },
 ];
