@@ -617,7 +617,9 @@ export function Footer({ data }: SectionProps) {
         </div>
       )}
 
-      <div className="relative px-8 pt-16 pb-32">
+      {/* Bottom padding is taller than the corner sprays (36cqw wide ≈ 40cqw tall), so they sit
+          wholly below the text; the music button stays clear of the blooms. */}
+      <div className="relative px-6 pt-16 pb-[46cqw]">
         <Art img={ART.cluster} className="mx-auto mb-4 w-24" />
         <p className="f-script mg-gold text-[2.8rem] leading-tight">Hope to see you there</p>
         <p className="mt-2 text-[1.3rem]">
@@ -625,14 +627,15 @@ export function Footer({ data }: SectionProps) {
         </p>
         {c.hashtag && <p className="italic">{c.hashtag}</p>}
         <p className="mt-3 text-sm tracking-[0.2em]">{monogram(c.couple)}</p>
-        <p className="mg-eyebrow mt-8 text-[0.6rem]">
+        <p className="mg-eyebrow mt-8 text-[0.55rem] tracking-[0.14em]! text-balance">
           Crafted with love on{" "}
           <Link href="/?ref=invite" className="underline-offset-4 hover:underline">
             {BRAND.name}
           </Link>
         </p>
-        <Art img={ART.spray1} className="absolute -right-10 -bottom-3 w-[46%]" />
-        <Art img={ART.spray2} className="absolute -bottom-3 -left-10 w-[46%] -scale-x-100" />
+        {/* The same spray mirrored, so the two corners match. */}
+        <Art img={ART.spray2} className="absolute bottom-0 -left-6 w-[36cqw] -scale-x-100" />
+        <Art img={ART.spray2} className="absolute -right-6 bottom-0 w-[36cqw]" />
       </div>
     </footer>
   );
