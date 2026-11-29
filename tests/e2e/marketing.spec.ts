@@ -51,14 +51,14 @@ test.describe("marketing site", () => {
     const ld = await page.locator('script[type="application/ld+json"]').textContent();
     expect(JSON.parse(ld ?? "{}")["@type"]).toBe("Product");
 
-    if (info.project.name === "desktop") {
-      const frame = page.frameLocator('iframe[title="Royal Heritage live preview"]');
-      await expect(frame.getByRole("button", { name: "Open invitation" })).toBeVisible();
-      await page.getByRole("button", { name: "Preview palette: Emerald & Gold" }).click();
-      await expect(page.locator("iframe")).toHaveAttribute("src", /palette=emerald-gold/);
-    } else {
-      await expect(page.locator("iframe")).toHaveCount(0);
-    }
+    const frame = page.frameLocator('iframe[title="Royal Heritage live preview"]');
+    await expect(frame.getByRole("button", { name: "Open invitation" })).toBeVisible();
+    await page.getByRole("button", { name: "Preview palette: Emerald & Gold" }).click();
+    await expect(page.locator("iframe")).toHaveAttribute("src", /palette=emerald-gold/);
+    // The device toggle is only offered on large screens.
+    await expect(page.getByRole("button", { name: "Desktop", exact: true })).toBeVisible({
+      visible: info.project.name === "desktop",
+    });
   });
 
   test("“Use this design” signed out → sign in → wizard with the design preselected", async ({

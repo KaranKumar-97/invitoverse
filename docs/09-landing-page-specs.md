@@ -75,7 +75,7 @@ Form (name, email/phone, message) → `/api/v1/contact`; plus WhatsApp and email
 
 ## 5. Template detail (`/templates/[slug]`)
 - Breadcrumb; H1 template name; tagline; category + tags.
-- **Live preview**: desktop shows phone frame (390×844 iframe of `/templates/[slug]/preview?embed=1`) + "View full screen"; toggle Mobile/Desktop preview.
+- **Live preview**: every screen size shows a phone frame (390×844 iframe of `/templates/[slug]/preview?embed=1`, poster underneath while it loads) so the demo plays in place, + "View full screen"; palette/font chips update it. The Mobile/Desktop toggle appears on large screens only.
 - "What's inside": supported sections list, envelope style, animation style, palettes (swatches clickable → preview updates via query param), font pairs.
 - Primary CTA **Use this design** → `/dashboard/invitations/new?template=slug` (auth redirect preserves it). Secondary: **Open live demo**.
 - "You may also like" — 3 other templates.

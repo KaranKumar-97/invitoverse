@@ -23,101 +23,75 @@ const DEVICES = {
 /**
  * Live preview on the template detail page (docs/09 §5): the real demo route in an iframe,
  * scaled into a phone or desktop frame. Palette/font chips reload it with query params.
- * The iframe mounts only on large screens; phones get the poster and a full-screen link.
+ * Phones get the same in-frame demo (the Mobile/Desktop toggle is only offered on large screens);
+ * the poster shows underneath while it loads.
  */
 export function TemplatePreviewer({ slug, name, poster, palettes, fontPairs }: Props) {
-  const [large, setLarge] = useState<boolean | null>(null);
   const [device, setDevice] = useState<keyof typeof DEVICES>("mobile");
   const [palette, setPalette] = useState(palettes[0]?.id ?? "");
   const [font, setFont] = useState(fontPairs[0]?.id ?? "");
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setLarge(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
 
   const query = new URLSearchParams({ palette, font }).toString();
   const demoHref = `/templates/${slug}/preview?${query}`;
 
   return (
     <div>
-      {large ? (
-        <>
-          <div className="mb-4 flex items-center justify-between">
-            <div
-              role="group"
-              aria-label="Preview device"
-              className="inline-flex rounded-full border border-line bg-surface p-1"
+      <div className="mb-4 flex items-center justify-center gap-4 lg:justify-between">
+        <div
+          role="group"
+          aria-label="Preview device"
+          className="hidden rounded-full border border-line bg-surface p-1 lg:inline-flex"
+        >
+          {(["mobile", "desktop"] as const).map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={device === d}
+              onClick={() => setDevice(d)}
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium",
+                device === d
+                  ? "bg-primary text-primary-foreground"
+                  : "text-ink-soft hover:text-ink",
+              )}
             >
-              {(["mobile", "desktop"] as const).map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  aria-pressed={device === d}
-                  onClick={() => setDevice(d)}
-                  className={cn(
-                    "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium",
-                    device === d
-                      ? "bg-primary text-primary-foreground"
-                      : "text-ink-soft hover:text-ink",
-                  )}
-                >
-                  {d === "mobile" ? (
-                    <Smartphone className="size-4" />
-                  ) : (
-                    <Monitor className="size-4" />
-                  )}
-                  {d === "mobile" ? "Mobile" : "Desktop"}
-                </button>
-              ))}
-            </div>
-            <TrackedLink
-              href={demoHref}
-              event="cta_live_invite"
-              data={{ from: "detail", template: slug }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-maroon hover:underline"
-            >
-              <Maximize2 className="size-4" /> View full screen
-            </TrackedLink>
-          </div>
-          {device === "mobile" ? (
-            <PhoneFrame className="mx-auto w-[340px]">
-              <ScaledFrame
-                key={query}
-                src={`${demoHref}&embed=1`}
-                title={`${name} live preview`}
-                {...DEVICES.mobile}
-              />
-            </PhoneFrame>
-          ) : (
-            <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-float">
-              <div className="flex h-8 items-center gap-1.5 border-b border-line px-3" aria-hidden>
-                {[0, 1, 2].map((i) => (
-                  <span key={i} className="size-2.5 rounded-full bg-line" />
-                ))}
-              </div>
-              <ScaledFrame
-                key={query}
-                src={`${demoHref}&embed=1`}
-                title={`${name} live preview`}
-                {...DEVICES.desktop}
-              />
-            </div>
-          )}
-        </>
+              {d === "mobile" ? <Smartphone className="size-4" /> : <Monitor className="size-4" />}
+              {d === "mobile" ? "Mobile" : "Desktop"}
+            </button>
+          ))}
+        </div>
+        <TrackedLink
+          href={demoHref}
+          event="cta_live_invite"
+          data={{ from: "detail", template: slug }}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-maroon hover:underline"
+        >
+          <Maximize2 className="size-4" /> View full screen
+        </TrackedLink>
+      </div>
+      {device === "mobile" ? (
+        <PhoneFrame className="mx-auto w-[min(340px,86vw)]">
+          <ScaledFrame
+            key={query}
+            src={`${demoHref}&embed=1`}
+            title={`${name} live preview`}
+            poster={poster}
+            {...DEVICES.mobile}
+          />
+        </PhoneFrame>
       ) : (
-        <div className="flex flex-col items-center">
-          <PhoneFrame className="w-[min(300px,74vw)]">
-            {/* eslint-disable-next-line @next/next/no-img-element -- poster is already sized for this frame */}
-            <img
-              src={poster}
-              alt={`${name} invitation envelope`}
-              className="size-full object-cover"
-            />
-          </PhoneFrame>
+        <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-float">
+          <div className="flex h-8 items-center gap-1.5 border-b border-line px-3" aria-hidden>
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="size-2.5 rounded-full bg-line" />
+            ))}
+          </div>
+          <ScaledFrame
+            key={query}
+            src={`${demoHref}&embed=1`}
+            title={`${name} live preview`}
+            {...DEVICES.desktop}
+          />
         </div>
       )}
 
@@ -128,9 +102,7 @@ export function TemplatePreviewer({ slug, name, poster, palettes, fontPairs }: P
             const swatch = {
               background: `linear-gradient(135deg, ${p.bg} 50%, ${p.accent} 50%)`,
             };
-            const ring = "size-7 rounded-full ring-2 ring-offset-2 ring-offset-canvas";
-            // Phones have no inline preview: each swatch opens the full-screen demo in that palette.
-            return large ? (
+            return (
               <button
                 key={p.id}
                 type="button"
@@ -138,23 +110,17 @@ export function TemplatePreviewer({ slug, name, poster, palettes, fontPairs }: P
                 aria-label={`Preview palette: ${p.name}`}
                 aria-pressed={palette === p.id}
                 onClick={() => setPalette(p.id)}
-                className={cn(ring, palette === p.id ? "ring-ink" : "ring-transparent")}
-                style={swatch}
-              />
-            ) : (
-              <a
-                key={p.id}
-                href={`/templates/${slug}/preview?palette=${p.id}`}
-                title={p.name}
-                aria-label={`Open live demo in ${p.name}`}
-                className={cn(ring, "ring-transparent")}
+                className={cn(
+                  "size-7 rounded-full ring-2 ring-offset-2 ring-offset-canvas",
+                  palette === p.id ? "ring-ink" : "ring-transparent",
+                )}
                 style={swatch}
               />
             );
           })}
         </div>
-        {large && fontPairs.length > 1 && (
-          <div className="flex items-center gap-1.5">
+        {fontPairs.length > 1 && (
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             <span className="mr-1 text-muted-foreground">Fonts</span>
             {fontPairs.map((f) => (
               <button
@@ -185,11 +151,13 @@ function ScaledFrame({
   title,
   width,
   height,
+  poster,
 }: {
   src: string;
   title: string;
   width: number;
   height: number;
+  poster?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -211,6 +179,8 @@ function ScaledFrame({
       style={{
         height: scale ? height * scale : undefined,
         aspectRatio: scale ? undefined : `${width}/${height}`,
+        backgroundImage: poster ? `url(${poster})` : undefined,
+        backgroundSize: "cover",
       }}
     >
       {scale > 0 && (
