@@ -45,16 +45,17 @@
   aspect-ratio: 9 / 16;
   container-type: inline-size;
 }
-/* The frame's opening in the artwork (720×1280); fixed maroon on its pale sky. */
+/* The open sky under the arch in the artwork (720×1280); fixed maroon on its pale sky. */
 [data-template="mangalam"] .mg-frame {
-  left: 29%;
-  top: 20.5%;
-  width: 42%;
-  height: 18%;
+  left: 23%;
+  top: 22%;
+  width: 54%;
+  height: 20%;
   color: #6d1f1a;
+  text-shadow: 0 0 8px rgba(255, 238, 210, 0.9);
 }
 [data-template="mangalam"] .mg-below {
-  top: 45.5%;
+  top: 43.5%;
   color: #6d1f1a;
   text-shadow: 0 0 6px rgba(255, 238, 210, 0.9);
 }

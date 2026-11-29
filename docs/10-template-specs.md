@@ -201,7 +201,7 @@ the couple film is a Gemini-generated temple scene supplied by the owner.
 | Fonts | Great Vibes / Cormorant Garamond · Marcellus / EB Garamond |
 | Envelope | The sealed envelope, still; "Open invitation · Tap to break the seal" (guest name above) |
 | Opening | Tap → envelope film (golden light, flap lifts), sped up to fit the intensity → cross-fade to the couple scene; no film support → cross-fade. Reduced motion → 300ms |
-| Hero | Looping couple film with the names inside the garlanded frame painted in its sky; "The Date" as day / month / year scratch tiles (`scratchDate`) |
+| Hero | Looping couple film with the names in the open sky under its arch; "The Date" as day / month / year scratch tiles (`scratchDate`) |
 | Couple | Invocation, names and parents inside the carved arch (stretches with content) |
 | Greeting | "Dear Friends and Family" (or the guest greeting), welcome, between floral vines |
 | Message | Invitation message (demo: a Ganesha shloka and translation) |

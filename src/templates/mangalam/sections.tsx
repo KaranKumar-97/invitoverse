@@ -83,7 +83,7 @@ export function Hero({ data }: SectionProps) {
   const nameSize = Math.max(first.length, second.length) > 8 ? "text-[7cqw]" : "text-[9.4cqw]";
 
   // A 9:16 box sized like the film's object-cover, so positions are % of the artwork itself and the
-  // names stay inside the garlanded frame painted in the sky.
+  // names stay in the open sky under the arch.
   const scene = (
     <div className="mg-scene absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
       <video
@@ -105,7 +105,7 @@ export function Hero({ data }: SectionProps) {
           <span className={`f-display block leading-[1.15] ${nameSize}`}>{second}</span>
         </h1>
       </div>
-      {/* Just under the frame, on the pale sky. */}
+      {/* Just under the names, on the pale sky. */}
       <p className="mg-below absolute inset-x-0 text-center text-[2.6cqw] font-semibold tracking-[0.24em] uppercase">
         {c.city ? `Wedding in ${c.city}` : "We are getting married"}
       </p>
